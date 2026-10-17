@@ -51,6 +51,8 @@ To avoid confusion, the pitch and yaw of each camera is defined as follows:
 
 ////////////////////////
 
+# Success, Failure, and Scoring
+
 ## Success Criteria
 Your run is successful when the crew vehicle reaches the designated safe area near the interplanetary ship. Reaching the safe area stops the clock and ends your run.
 
