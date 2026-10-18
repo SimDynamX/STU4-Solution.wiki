@@ -163,6 +163,16 @@ An orthographic, wireframe view of the shuttle is shown below:
 
 Each image is centered on the shuttle's center of mass, and each grid square is 1 $\text{m}^{2}$. The two coordinate frames visible in each image represent the positions of the cameras on the shuttle, and their reference frames are identical to the shuttle body-fixed frame. More information on the cameras can be found in the [Cameras](#cameras) section below.
 
+The shuttle mass properties (expressed in its body-fixed frame) are as follows:
+
+| Quantity | Value | Units | Description |
+|---|---|---|---|
+| Mass | 3388.7 | kg | The total mass of the shuttle; this is treated as a constant value that does not change with fuel use. |
+| Center of Mass | \left[ 0 \quad 0 \quad 0 \right] | m | The shuttle's center of mass defines its body-fixed frame. |
+| Inertia Tensor | $\begin{bmatrix} 3025.8 & -171.7 & 461.7 \\
+-171.7 & 5927.5 & 313.6 \\
+461.7 & 313.6 & 6756.0 \end{bmatrix}$ | kg-m$^{2}$ | The inertia tensor of the shuttle; this is also treated as a constant. |
+
 ## Shuttle and Spacecraft States
 
 The shuttle position, velocity, orientation, and angular velocity can all be obtained directly from the Space Teams PRO simulation. This data can be treated as the "truth" and there is no need to filter it. If it helps, you can also treat the data as if it came from a very high-quality inertial measurement unit (IMU) with imperceptible bias and noise. Example code for obtaining these states is provided.
