@@ -169,7 +169,7 @@ The shuttle mass properties (expressed in its body-fixed frame) are as follows:
 |---|---|---|---|
 | Mass | 3388.7 | kg | The total mass of the shuttle; this is treated as a constant value that does not change with fuel use. |
 | Center of Mass | $\left[ 0 \quad 0 \quad 0 \right]$ | m | The shuttle's center of mass defines its body-fixed frame. |
-| Inertia Tensor | $\begin{bmatrix} 3025.8 & -171.7 & 461.7 \\\\ -171.7 & 5927.5 & 313.6 \\\\ 461.7 & 313.6 & 6756.0 \end{bmatrix}$ | kg-m$^{2}$ | The inertia tensor of the shuttle; this is also treated as a constant. |
+| Inertia Tensor | $\begin{bmatrix} 3025.8 & -171.7 & 461.7 \\ -171.7 & 5927.5 & 313.6 \\ 461.7 & 313.6 & 6756.0 \end{bmatrix}$ | kg-m$^{2}$ | The inertia tensor of the shuttle; this is also treated as a constant. |
 
 ## Shuttle and Spacecraft States
 
