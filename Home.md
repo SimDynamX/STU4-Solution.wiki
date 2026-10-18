@@ -166,7 +166,7 @@ Each image is centered on the shuttle's center of mass, and each grid square is 
 The shuttle mass properties (expressed in its body-fixed frame) are as follows:
 
 | Quantity | Value | Units | Description |
-|---|---|---|---|
+|:--|:--|:--|:--|
 | Mass | 3388.7 | kg | The total mass of the shuttle; this is treated as a constant value that does not change with fuel use. |
 | Center of Mass | $\left[ 0 \quad 0 \quad 0 \right]$ | m | The shuttle's center of mass defines its body-fixed frame. |
 | Inertia Tensor | $I_{xx} = 3025.8$, $I_{xy} = -171.7$, $I_{xz} = 461.7$, $I_{yy} = 5927.5$, $I_{yz} = 313.6$, and $I_{zz} = 6756.0$ | $\text{kg m}^{2}$ | The inertia tensor of the shuttle; this is also treated as a constant. |
