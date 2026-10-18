@@ -57,8 +57,8 @@ SetCommand(linear_acceleration, angular_acceleration)
 
 Both arguments are NumPy 3-vectors:
 
-- `linear_acceleration`: m/s$^{2}$, expressed in the shuttle's body frame.
-- `angular_acceleration`: rad/s$^{2}$, expressed in the shuttle's body frame.
+- `linear_acceleration`: $\text{m/s}^2$, expressed in the shuttle's body frame.
+- `angular_acceleration`: $\text{rad/s}^2$, expressed in the shuttle's body frame.
 
 Example:
 
