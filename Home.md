@@ -204,16 +204,18 @@ The shuttle has two cameras that can be used to obtain images of the surrounding
 
 | Camera | Position (meters, shuttle body-fixed frame) | Yaw Limits (degrees, shuttle body-fixed frame) | Pitch Limits (degrees, shuttle body-fixed frame) |
 |---|---|---|---|
-| Top Camera | $\left[ 1.17 \quad 0 \quad z \right]$ | $\left[ -179, 179 \right]$ | $\left[ -50, 0 \right]$ |
-| Bottom Camera | $\left[ x \quad y \quad z \right]$ | $\left[ -179 , 179 \right]$ | $\left[ 0, 50 \right]$ |
+| Top Camera | $\left[ 1.17 \quad 0 \quad z \right]$ | $\left[ -89, 89 \right]$ | $\left[ -50, 0 \right]$ |
+| Bottom Camera | $\left[ x \quad y \quad z \right]$ | $\left[ -89, 89 \right]$ | $\left[ 0, 50 \right]$ |
 
-The yaw and pitch of each camera is defined in the body-fixed frame of the shuttle. When a yaw ($\psi$) or pitch ($\theta$) is commanded, the camera's orientation is set from a 3-2-1 Euler angle sequence (with zero roll) as follows:
+The yaw and pitch of each camera is defined in the body-fixed frame of the shuttle. When a yaw ($\psi$) or pitch ($\theta$) is commanded, the camera's orientation is set as a body-to-camera transformation matrix that is generated from a 3-2-1 Euler angle sequence (with zero roll) as follows:
 
-$$T_{body}^{cam} = \begin{bmatrix} \cos{\theta} & 0 & -\sin{\theta} \\
+$$T_{body}^{cam} = \begin{bmatrix} \cos{(\theta)} & 0 & -\sin{(\theta)} \\
 0 & 1 & 0 \\
-\sin{\theta} & 0 & \cos{\theta} \end{bmatrix}\begin{bmatrix} \cos{\psi} & \sin{\psi} & 0 \\
--\sin{\psi} & \cos{\psi} & 0 \\
+\sin{(\theta)} & 0 & \cos{(\theta)} \end{bmatrix}\cdot\begin{bmatrix} \cos{(\psi)} & \sin{(\psi)} & 0 \\
+-\sin{(\psi)} & \cos{(\psi)} & 0 \\
 0 & 0 & 1 \end{bmatrix}$$
+
+This means that a positive yaw will turn the camera to the left, and a positive pitch will turn the camera _down_ (which is why the top camera is limited to negative pitches and the bottom camera is limited to positive ones).
 
 # Success, Failure, and Scoring
 
