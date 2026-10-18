@@ -154,6 +154,15 @@ This is only a starting point. A competitive controller should account for noisy
 
 # Vehicle Specs and Environmental Model Details
 
+## Shuttle Geometry
+
+An orthographic, wireframe view of the shuttle is shown below:
+
+<img width="1024" height="1024" alt="SpaceBuggyWireframe_Ortho" src="https://github.com/user-attachments/assets/64609da4-efe4-445e-89b4-36a396f18dd9" />
+<img width="1024" height="1024" alt="SpaceBuggyWireframe_OrthoFront" src="https://github.com/user-attachments/assets/04f85df9-7255-4957-ad63-531cf38ee310" /><img width="1024" height="1024" alt="SpaceBuggyWireframe_OrthoLeft" src="https://github.com/user-attachments/assets/7f39fbe6-9b62-48f0-ace9-588cc892fc0e" /><img width="1024" height="1024" alt="SpaceBuggyWireframe_OrthoTop" src="https://github.com/user-attachments/assets/00d6cfca-c433-4aea-97bb-d7e406029d7a" />
+
+Each image is centered on the shuttle's center of mass, and each grid square is 1 $\text{m}^{2}$. The two coordinate frames visible in each image represent the positions of the cameras on the shuttle, and their reference frames are identical to the shuttle body-fixed frame.
+
 ## Shuttle and Spacecraft States
 
 The shuttle position, velocity, orientation, and angular velocity can all be obtained directly from the Space Teams PRO simulation. This data can be treated as the "truth" and there is no need to filter it. If it helps, you can also treat the data as if it came from a very high-quality inertial measurement unit (IMU) with imperceptible bias and noise. Example code for obtaining these states is provided.
@@ -200,7 +209,7 @@ The shuttle has two cameras that can be used to obtain images of the surrounding
 
 To avoid confusion, the pitch and yaw of each camera is defined as follows:
 
-////////////////////////
+
 
 # Success, Failure, and Scoring
 
