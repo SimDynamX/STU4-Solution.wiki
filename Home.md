@@ -158,8 +158,8 @@ This is only a starting point. A competitive controller should account for noisy
 
 An orthographic, wireframe view of the shuttle is shown below:
 
-<img width="1024" height="1024" alt="SpaceBuggyWireframe_Ortho" src="https://github.com/user-attachments/assets/64609da4-efe4-445e-89b4-36a396f18dd9" />
-<img width="1024" height="1024" alt="SpaceBuggyWireframe_OrthoFront" src="https://github.com/user-attachments/assets/04f85df9-7255-4957-ad63-531cf38ee310" /><img width="1024" height="1024" alt="SpaceBuggyWireframe_OrthoLeft" src="https://github.com/user-attachments/assets/7f39fbe6-9b62-48f0-ace9-588cc892fc0e" /><img width="1024" height="1024" alt="SpaceBuggyWireframe_OrthoTop" src="https://github.com/user-attachments/assets/00d6cfca-c433-4aea-97bb-d7e406029d7a" />
+<img width="512" height="512" alt="SpaceBuggyWireframe_Ortho" src="https://github.com/user-attachments/assets/64609da4-efe4-445e-89b4-36a396f18dd9" />
+<img width="512" height="512" alt="SpaceBuggyWireframe_OrthoFront" src="https://github.com/user-attachments/assets/04f85df9-7255-4957-ad63-531cf38ee310" /><img width="512" height="512" alt="SpaceBuggyWireframe_OrthoLeft" src="https://github.com/user-attachments/assets/7f39fbe6-9b62-48f0-ace9-588cc892fc0e" /><img width="512" height="512" alt="SpaceBuggyWireframe_OrthoTop" src="https://github.com/user-attachments/assets/00d6cfca-c433-4aea-97bb-d7e406029d7a" />
 
 Each image is centered on the shuttle's center of mass, and each grid square is 1 $\text{m}^{2}$. The two coordinate frames visible in each image represent the positions of the cameras on the shuttle, and their reference frames are identical to the shuttle body-fixed frame.
 
