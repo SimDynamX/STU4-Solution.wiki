@@ -212,8 +212,8 @@ The shuttle has two cameras that can be used to obtain images of the surrounding
 
 | Camera | Position (meters, shuttle body-fixed frame) | Yaw Limits (degrees, shuttle body-fixed frame) | Pitch Limits (degrees, shuttle body-fixed frame) |
 |---|---|---|---|
-| Top Camera | $\left[ 1.17 \quad 0 \quad z \right]$ | $\left[ -89, 89 \right]$ | $\left[ -50, 0 \right]$ |
-| Bottom Camera | $\left[ x \quad y \quad z \right]$ | $\left[ -89, 89 \right]$ | $\left[ 0, 50 \right]$ |
+| Top Camera | $\left[ 1.27 \quad 0 \quad 0.9 \right]$ | $\left[ -89, 89 \right]$ | $\left[ -50, 0 \right]$ |
+| Bottom Camera | $\left[ 1.675 \quad 0 \quad -1.025 \right]$ | $\left[ -89, 89 \right]$ | $\left[ 0, 50 \right]$ |
 
 The yaw and pitch of each camera is defined in the body-fixed frame of the shuttle. When a yaw ($\psi$) or pitch ($\theta$) is commanded, the camera's orientation is set as a body-to-camera transformation matrix that is generated from a 3-2-1 Euler angle sequence (with zero roll) as follows:
 
