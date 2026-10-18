@@ -114,7 +114,13 @@ image = st.camera.CaptureImageBlocking(topCamera, cameraParams)
 
 # Solution Validity
 
-It is intended for competitors to only change python code in `Controller.py`, and add additional scripts if necessary. Using any library, framework, dataset, or other tool is allowed, as long as you are legally allowed to submit the full source code (or, for example, `pip` package names) to us as part of your submission. We must be able to run your solution code on our own computers to validate your solution. Retrieving debris information through the sim, instead of through the limitations of the radar and the camera, is not allowed. Directly affecting entity motion through functions other than the thruster commands is not allowed. Changing entity physics, scoring, System activation, thruster data, or other sim config / entity config data is not allowed. If you have questions about this, please ask [on the Forum](https://github.com/SimDynamX/SpaceTeamsPRO/discussions/categories/2026-escape-from-phobos).
+It is intended for competitors to only change python code in `Controller.py`, and add additional scripts if necessary. Using any library, framework, dataset, or other tool is allowed, as long as you are legally allowed to submit the full source code (or, for example, `pip` package names) to us as part of your submission. We must be able to run your solution code on our own computers to validate your solution. Additionally, keep the following in mind:
+
+- Retrieving debris information through the sim, instead of through the limitations of the radar and the camera, is not allowed.
+- Directly affecting entity motion through functions other than the thruster commands is not allowed. 
+- Changing entity physics, scoring, System activation, thruster data, or other sim config/entity config data is not allowed. 
+
+If you have questions about this, please ask [on the Forum](https://github.com/SimDynamX/SpaceTeamsPRO/discussions/categories/2026-escape-from-phobos).
 
 # Minimal Beeline Example
 
