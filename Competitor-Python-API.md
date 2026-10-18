@@ -14,13 +14,13 @@ Start with:
 
 The recommended workflow is to edit the user-code section of `Systems/Controller.py`, below the two large boilerplate markers. Keep the simulator connection boilerplate unchanged.
 
-# Reading Lander State
+# Reading Shuttle State
 
 The common objects are initialized in `BasicController.py`:
 
 ```python
 this = st.GetThisSystem()
-lander = this.GetParam(st.VarType.entityRef, "Lander")
+shuttle = this.GetParam(st.VarType.entityRef, "Shuttle")
 phobos = this.GetParam(st.VarType.entityRef, "Phobos")
 target = this.GetParam(st.VarType.entityRef, "Target")
 ```
@@ -28,14 +28,14 @@ target = this.GetParam(st.VarType.entityRef, "Target")
 Useful state queries include:
 
 ```python
-state = lander.getLocVelAcc()
+state = shuttle.getLocVelAcc()
 location = state.loc_WRT_ExprIn(phobos.GetBodyFixedFrame())
 velocity = state.vel_WRT_ExprIn(phobos.GetBodyFixedFrame())
-rotation = lander.getRotation()
-angular_velocity = lander.getAngVelocity()
-mass = lander.getMass()
-inertia = lander.getInertiaTensor(lander.GetBodyFixedFrame())
-damage = lander.GetParam(st.VarType.double, ["Stats", "Damage"])
+rotation = shuttle.getRotation()
+angular_velocity = shuttle.getAngVelocity()
+mass = shuttle.getMass()
+inertia = shuttle.getInertiaTensor(shuttle.GetBodyFixedFrame())
+damage = shuttle.GetParam(st.VarType.double, ["Stats", "Damage"])
 ```
 
 The target's position can be read in the same frame:
@@ -45,11 +45,11 @@ target_state = target.getLocVelAcc()
 target_location = target_state.loc_WRT_ExprIn(phobos.GetBodyFixedFrame())
 ```
 
-Always make frame conversions explicit. The simulation uses Phobos-centered frames for mission geometry and the lander's body-fixed frame for actuator commands.
+Always make frame conversions explicit. The simulation uses the Phobos-centered reference frame for mission geometry and the shuttle's body-fixed frame for actuator commands.
 
 # Sending Commands
 
-Use the helper already provided by `BasicController.py` or `UserAPI.py`:
+Use the helper already provided by `BasicController.py`:
 
 ```python
 SetCommand(linear_acceleration, angular_acceleration)
@@ -57,8 +57,8 @@ SetCommand(linear_acceleration, angular_acceleration)
 
 Both arguments are NumPy 3-vectors:
 
-- `linear_acceleration`: m/s^2, expressed in the lander's body frame.
-- `angular_acceleration`: rad/s^2, expressed in the lander's body frame.
+- `linear_acceleration`: m/s$^{2}$, expressed in the shuttle's body frame.
+- `angular_acceleration`: rad/s$^{2}$, expressed in the shuttle's body frame.
 
 Example:
 
@@ -72,7 +72,7 @@ Thruster acceleration is limited by each thruster's maximum thrust force. Excess
 
 # Radar And Debris Data
 
-`Systems/Radar.py` publishes noise-aberrated debris observations to the lander. The nearest observations are available through the helper:
+`Systems/Radar.py` publishes noise-aberrated debris observations to the shuttle. The nearest observations are available through the helper:
 
 ```python
 debris = GetNearestDebrisLocations(4)
@@ -97,7 +97,7 @@ The array is sorted nearest to furthest distance from vehicle to debris center.
 PanTiltCamera(topCamera, yaw_degrees, pitch_degrees)
 ```
 
-The helper clamps the angles to the camera's supported range. Camera image capture is available through the SpaceTeams camera API and is useful for debugging what the lander can currently see or for building a simple vision-based target detector.
+The helper clamps the angles to the camera's supported range. Camera image capture is available through the Space Teams camera API and is useful for debugging what the shuttle can currently see or for building a simple vision-based target detector.
 
 A typical capture flow looks like this:
 
@@ -121,20 +121,22 @@ It is intended for competitors to only change python code in `Controller.py`, an
 This example points acceleration toward the target without using radar or obstacle detection:
 
 ```python
-lander_state = lander.getLocVelAcc()
-lander_location = lander_state.loc_WRT_ExprIn(phobosFrame)
-lander_velocity = lander_state.vel_WRT_ExprIn(phobosFrame)
+shuttleFrame = shuttle.GetBodyFixedFrame()
+
+shuttle_state = shuttle.getLocVelAcc()
+shuttle_location = shuttle_state.loc_WRT_ExprIn(phobosFrame)
+shuttle_velocity = shuttle_state.vel_WRT_ExprIn(phobosFrame)
 
 target_state = target.getLocVelAcc()
 target_location = target_state.loc_WRT_ExprIn(phobosFrame)
 
-to_target = target_location - lander_location
+to_target = target_location - shuttle_location
 distance = np.linalg.norm(to_target)
 if distance > 1.0:
     direction = to_target / distance
     desired_velocity = 10.0 * direction
-    acceleration = desired_velocity - lander_velocity
-    acceleration = st.frames.FramedVector(acceleration, phobosFrame).ExprIn(landerFrame)
+    acceleration = desired_velocity - shuttle_velocity
+    acceleration = st.frames.FramedVector(acceleration, phobosFrame).ExprIn(shuttleFrame)
     SetCommand(acceleration, np.zeros(3))
 else:
     SetCommand(np.zeros(3), np.zeros(3))
