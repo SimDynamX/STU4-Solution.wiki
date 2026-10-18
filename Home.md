@@ -9,4 +9,4 @@ It is highly recommended that you read all the pages listed below before startin
 
 [2. Mission Success, Failure, and Scoring](2.-mission-success,-failure,-and-scoring)
 
-[3. Vehicle Specs and Model Details](1-vehicle-specs-and-model-details)
+[3. Competitor Python API](3.-competitor-python-api)
