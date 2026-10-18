@@ -7,6 +7,6 @@ It is highly recommended that you read all the pages listed below before startin
 
 [1. Vehicle Specs and Model Details](1.-vehicle-specs-and-model-details)
 
-[2. Vehicle Specs and Model Details](1-vehicle-specs-and-model-details)
+[2. Mission Success, Failure, and Scoring](2.-mission-success,-failure,-and-scoring)
 
 [3. Vehicle Specs and Model Details](1-vehicle-specs-and-model-details)
