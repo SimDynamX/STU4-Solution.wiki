@@ -5,7 +5,7 @@ Welcome to the Wiki page for _Escape from Phobos_, the 2026 Space Teams Universi
 
 It is highly recommended that you read all the pages listed below before starting to design your controller:
 
-[1. Vehicle Specs and Model Details](1-vehicle-specs-and-model-details)
+[1. Vehicle Specs and Model Details](1.-vehicle-specs-and-model-details)
 
 [2. Vehicle Specs and Model Details](1-vehicle-specs-and-model-details)
 
