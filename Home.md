@@ -96,7 +96,7 @@ radar_diameter = item[1, 2]         # m
 
 The array is sorted nearest to furthest distance from vehicle to debris center.
 
-## Cameras
+## Controlling the Cameras
 
 `BasicController.py` exposes `TopCamera` and `BottomCamera`. To point a camera, use:
 
